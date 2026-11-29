@@ -102,7 +102,7 @@ editUrl: false
 
 ### 相关资料
 
-- [PX4 无人机学习路线](/knowledge/tools/learning-paths/px4/)
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)
 - [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/)
 - [四旋翼动力学与轨迹跟踪控制](/knowledge/research/flight-control/quadrotor-dynamics-and-control/)
 - [路径规划与轨迹优化指南](/knowledge/research/flight-control/path-planning-and-trajectory-optimization/)

@@ -4,10 +4,6 @@ description: "Jetson 上配置 ACFly-Mavros、Intel RealSense 与 ROS 的操作�
 editUrl: false
 ---
 
-:::caution[历史资料]
-本页来自旧站，仅用于既有设备或环境复现。内容未按当前软硬件版本全面复核，操作前请先核对官方文档与实验环境。
-:::
-
 > Author: CGC
 
 
@@ -115,4 +111,4 @@ roslaunch atart_all start_all.launch
 
 ### 相关学习路线
 
-- [ROS 2 机器人开发学习路线](/knowledge/tools/learning-paths/ros2/)：本文是旧 ROS 1/MAVROS 集成记录，可用来对照理解迁移前后的节点、话题与飞控接口。
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)：本文是旧 ROS 1/MAVROS 集成记录，可用来对照理解迁移前后的节点、话题与飞控接口。

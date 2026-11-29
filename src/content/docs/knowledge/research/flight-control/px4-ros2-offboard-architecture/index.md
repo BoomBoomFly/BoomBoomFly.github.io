@@ -80,7 +80,6 @@ editUrl: false
 - [四旋翼动力学与轨迹跟踪控制](/knowledge/research/flight-control/quadrotor-dynamics-and-control/)
 - [路径规划与轨迹优化指南](/knowledge/research/flight-control/path-planning-and-trajectory-optimization/)
 - [具身 AI Agent 与 ROS 2 安全集成指南](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/)
-- [PX4 无人机学习路线](/knowledge/tools/learning-paths/px4/)
-- [ROS 2 机器人开发学习路线](/knowledge/tools/learning-paths/ros2/)
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)
 - [PX4 Gazebo 仿真安装指南](/knowledge/research/flight-control/px4-gazebo-simulation-setup/)
 - [视觉里程计接入 PX4 指南](/knowledge/research/perception-localization/vio-px4-integration/)

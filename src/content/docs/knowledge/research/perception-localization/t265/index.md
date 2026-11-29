@@ -4,10 +4,6 @@ description: "已停产的 Intel RealSense T265 参数、驱动与数据获取�
 editUrl: false
 ---
 
-:::caution[历史资料]
-本页来自旧站，仅用于既有设备或环境复现。内容未按当前软硬件版本全面复核，操作前请先核对官方文档与实验环境。
-:::
-
 > Author: CGC
 
 ### 硬件参数
@@ -177,5 +173,4 @@ if __name__ == '__main__':
 
 ### 相关学习路线
 
-- [ROS 2 机器人开发学习路线](/knowledge/tools/learning-paths/ros2/)：学习传感器话题、TF2、时间戳和机器人系统集成。
-- [PX4 无人机学习路线](/knowledge/tools/learning-paths/px4/)：了解外部定位与飞控集成在无人机系统中的位置。
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)：学习传感器话题、TF2、时间戳与外部定位接入飞控的系统集成。

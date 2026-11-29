@@ -5,6 +5,28 @@ import rehypeKatex from 'rehype-katex';
 import { readFileSync } from 'node:fs';
 import { site } from './src/config/site.ts';
 
+const escapeHtml = (value) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function remarkMermaid() {
+  const visit = (node) => {
+    if (!node || typeof node !== 'object' || !Array.isArray(node.children)) return;
+    for (let i = 0; i < node.children.length; i++) {
+      const child = node.children[i];
+      if (child.type === 'code' && child.lang === 'mermaid') {
+        const encoded = encodeURIComponent(child.value || '');
+        node.children[i] = {
+          type: 'html',
+          value: `<div class="mermaid-block"><pre class="mermaid" data-mermaid-source="${encoded}">${escapeHtml(child.value || '')}</pre></div>`,
+        };
+      } else {
+        visit(child);
+      }
+    }
+  };
+  return (tree) => visit(tree);
+}
+
 const generatedManifest = JSON.parse(
   readFileSync(new URL('./generated-content-manifest.json', import.meta.url), 'utf8'),
 );
@@ -35,13 +57,16 @@ export default defineConfig({
   scopedStyleStrategy: 'where',
   redirects,
   markdown: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkMath, remarkMermaid],
     rehypePlugins: [rehypeKatex],
   },
   integrations: [
     starlight({
       title: site.name,
       description: '集美大学无人机科创实验室的公开技术知识库。',
+      components: {
+        Head: './src/components/Head.astro',
+      },
       locales: {
         root: { label: '简体中文', lang: 'zh-CN' },
       },
@@ -101,13 +126,9 @@ export default defineConfig({
           label: '学习路线',
           items: [
             { label: '路线总览', slug: 'knowledge/tools/learning-paths' },
-            { label: '嵌入式', slug: 'knowledge/tools/learning-paths/embedded' },
-            { label: 'Git', slug: 'knowledge/tools/learning-paths/git' },
-            { label: 'C++', slug: 'knowledge/tools/learning-paths/cpp' },
-            { label: 'Linux', slug: 'knowledge/tools/learning-paths/linux' },
-            { label: 'ROS 2', slug: 'knowledge/tools/learning-paths/ros2' },
-            { label: 'PX4', slug: 'knowledge/tools/learning-paths/px4' },
-            { label: 'FPGA（选读）', slug: 'knowledge/tools/learning-paths/fpga' },
+            { label: '工程基础', slug: 'knowledge/tools/learning-paths/engineering-foundations' },
+            { label: 'ROS 2 与 PX4 无人机', slug: 'knowledge/tools/learning-paths/ros2-px4' },
+            { label: '嵌入式与 FPGA 硬件', slug: 'knowledge/tools/learning-paths/embedded-and-fpga' },
             { label: '机器人算法', slug: 'knowledge/tools/learning-paths/robotics-algorithms' },
             { label: 'AI Agent 开发', slug: 'knowledge/tools/learning-paths/agent' },
             { label: '具身全栈实战', slug: 'knowledge/tools/learning-paths/embodied-robotics' },

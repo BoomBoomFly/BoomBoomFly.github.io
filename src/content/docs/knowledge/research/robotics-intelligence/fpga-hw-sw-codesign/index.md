@@ -50,7 +50,7 @@ Zynq SoC 中 ARM PS 通过 **AXI-Lite** 配置控制寄存器，通过 **AXI4-Fu
 
 ### 相关资料
 
-- [FPGA 零基础学习路线](/knowledge/tools/learning-paths/fpga/)
+- [嵌入式与 FPGA 硬件学习路线](/knowledge/tools/learning-paths/embedded-and-fpga/)
 - [具身机器人全栈实战路线](/knowledge/tools/learning-paths/embodied-robotics/)
 - [嵌入式与机器人通信协议指南](/knowledge/research/perception-localization/embedded-and-robot-communication/)
 - [具身 AI Agent 与 ROS 2 安全集成指南](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/)

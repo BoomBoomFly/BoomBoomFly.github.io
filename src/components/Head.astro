@@ -1,0 +1,57 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default />
+
+<script>
+  let renderSeq = 0;
+
+  async function renderMermaidDiagrams() {
+    const blocks = Array.from(document.querySelectorAll('pre.mermaid[data-mermaid-source]'));
+    if (blocks.length === 0) return;
+
+    const seq = ++renderSeq;
+    const { default: mermaid } = await import('mermaid');
+    if (seq !== renderSeq) return;
+
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: isDark ? 'dark' : 'default',
+      securityLevel: 'strict',
+    });
+
+    for (let i = 0; i < blocks.length; i++) {
+      const el = blocks[i];
+      const source = decodeURIComponent(el.getAttribute('data-mermaid-source') || '');
+      if (!source) continue;
+      el.removeAttribute('data-processed');
+      el.textContent = source;
+      try {
+        const { svg } = await mermaid.render(`mermaid-svg-${seq}-${i}`, source);
+        if (seq !== renderSeq) return;
+        el.innerHTML = svg;
+      } catch (err) {
+        console.error('Mermaid render failed:', err);
+      }
+    }
+  }
+
+  let themeObserverInitialized = false;
+  function initMermaidLifecycle() {
+    renderMermaidDiagrams();
+    if (!themeObserverInitialized) {
+      themeObserverInitialized = true;
+      const observer = new MutationObserver((mutations) => {
+        if (mutations.some((m) => m.attributeName === 'data-theme')) {
+          renderMermaidDiagrams();
+        }
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initMermaidLifecycle);
+  document.addEventListener('astro:page-load', initMermaidLifecycle);
+</script>

@@ -1,40 +1,43 @@
 ---
 title: "学习路线总览"
-description: "覆盖嵌入式、Git、C++、Linux、ROS 2、PX4 主线，以及 FPGA、机器人算法、AI Agent 与具身机器人全栈实战的实验室学习导航。"
+description: "覆盖工程基础（Git/Linux/C++）、ROS 2 与 PX4、嵌入式与 FPGA 硬件、机器人算法、AI Agent 与具身全栈实战的 2026 实验室学习导航。"
 editUrl: false
 ---
 
-### 主线顺序
+全站学习路线分为一条主线底座、一条并行硬件线与四个进阶方向，使用 Ubuntu 24.04/26.04、ROS 2 Jazzy/Lyrical 与 PX4 v1.18.0 作为环境基线：
 
-1. [嵌入式：51 单片机与 STM32](/knowledge/tools/learning-paths/embedded/)
-2. [Git](/knowledge/tools/learning-paths/git/)
-3. [C++](/knowledge/tools/learning-paths/cpp/)
-4. [Linux](/knowledge/tools/learning-paths/linux/)
-5. [ROS 2](/knowledge/tools/learning-paths/ros2/)
-6. [PX4](/knowledge/tools/learning-paths/px4/)
+### 核心路线图
 
-```text
-嵌入式（51 → STM32） → Git → C++ → Linux → ROS 2 → PX4
+```mermaid
+flowchart LR
+    BASE["工程基础 (Git / Linux / C++17·20)"] --> ROS["ROS 2 (Jazzy/Lyrical) 与 PX4 (v1.18)"]
+    BASE --> HW["嵌入式与 FPGA 硬件 (并行选学)"]
+    ROS --> ALGO["机器人算法 (感知 / SLAM / 规划 / 控制)"]
+    ROS --> AGENT["AI Agent 与具身智能开发"]
+    ROS --> FULL["具身机器人全栈实战 (阶段 00–13)"]
+    HW --> FULL
 ```
 
-有基础的话直接跳到对应阶段即可，不必从头看。
+| 路线 | 定位 | 核心覆盖内容 |
+| --- | --- | --- |
+| 1. [工程基础学习路线](/knowledge/tools/learning-paths/engineering-foundations/) | 主线起点 | Git 多仓库/子模块、Ubuntu 24.04/26.04（`uv`/`pixi`/WSL2 隔离）、现代 C++17/20 + CMake + GoogleTest |
+| 2. [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/) | 无人机主干 | ROS 2 Jazzy/Lyrical + Gazebo Harmonic/Jetty + PX4 v1.18.0（uXRCE-DDS & Zenoh、MAVLink 签名、External Mode 与台架测试） |
+| 3. [嵌入式与 FPGA 硬件学习路线](/knowledge/tools/learning-paths/embedded-and-fpga/) | 并行硬件线 | STM32Cube VS Code / STM32H7 / CAN-DroneCAN / CRSF-DShot；AMD Vivado 2026 / Altera Quartus 26 / Gowin RTL、CDC 与 Vitis HLS |
+| 4. [机器人算法学习路线](/knowledge/tools/learning-paths/robotics-algorithms/) | 算法进阶 | 几何视觉/3DGS、ESKF/因子图/多 GNSS 融合、EGO-Planner/MPPI、$SE(3)$ 几何控制 / MPC / Sim-to-Real RL |
+| 5. [AI Agent 开发学习路线](/knowledge/tools/learning-paths/agent/) | 智能体进阶 | Workflow 选型、MCP 与 Skills 渐进式披露、上下文治理、LangGraph、评测护栏与 VLA/ROS 2 安全集成 |
+| 6. [具身机器人全栈实战路线](/knowledge/tools/learning-paths/embodied-robotics/) | 纵向收口 | 从 C++17/20、二进制帧、FPGA 安全闭环到 ROS 2 Jazzy、VIO 与 PX4 v1.18 自治的 14 阶段工程实践 |
 
-### 选读与进阶方向
-
-- [FPGA](/knowledge/tools/learning-paths/fpga/)：按项目需要选学，不作为 ROS 2 或 PX4 的前置条件。
-- [机器人算法](/knowledge/tools/learning-paths/robotics-algorithms/)：感知与视觉、状态估计与 SLAM、路径规划与运动控制四层算法栈。
-- [AI Agent 开发](/knowledge/tools/learning-paths/agent/)：Workflow 选型、MCP 与上下文治理、状态图与具身 ROS 2 安全边界。
-- [具身机器人全栈实战](/knowledge/tools/learning-paths/embodied-robotics/)：从 C++17/ROS 2、FPGA 闭环到 VIO/PX4 自治的 14 阶段纵向工程实践。
+> 有基础的话直接从对应专题开始即可，不必从头看。
 
 ### 按方向分流建议
 
 | 目标方向 | 推荐学习组合 | 核心配套专题 |
 | --- | --- | --- |
-| **飞控与无人机自治** | C++ → Linux → ROS 2 → PX4 → 机器人算法 | [无人机平台与自主导航架构](/knowledge/research/flight-control/uav-platform-and-autonomy-architecture/) · [PX4 Offboard 与 External Mode](/knowledge/research/flight-control/px4-ros2-offboard-architecture/) |
-| **感知定位与 SLAM** | C++ → Linux → ROS 2 → 机器人算法 | [视觉感知与点云建图](/knowledge/research/perception-localization/vision-pointcloud-and-mapping/) · [状态估计与 SLAM 融合](/knowledge/research/perception-localization/state-estimation-and-slam/) · [VIO 接入 PX4](/knowledge/research/perception-localization/vio-px4-integration/) |
-| **FPGA 与硬件控制** | 嵌入式 → Git → C++ → FPGA → 具身全栈实战 | [FPGA 软硬件协同与时序设计](/knowledge/research/robotics-intelligence/fpga-hw-sw-codesign/) · [嵌入式与机器人通信](/knowledge/research/perception-localization/embedded-and-robot-communication/) |
-| **具身 AI Agent** | Git → Linux → ROS 2 → AI Agent | [具身 AI Agent 与 ROS 2 安全集成](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/) |
+| **飞控与无人机自治** | 工程基础 → ROS 2 与 PX4 → 机器人算法 | [无人机平台与自主导航架构](/knowledge/research/flight-control/uav-platform-and-autonomy-architecture/) · [PX4 Offboard 与 External Mode](/knowledge/research/flight-control/px4-ros2-offboard-architecture/) |
+| **感知定位与 SLAM** | 工程基础 → ROS 2 与 PX4 → 机器人算法 | [视觉感知与点云建图](/knowledge/research/perception-localization/vision-pointcloud-and-mapping/) · [状态估计与 SLAM 融合](/knowledge/research/perception-localization/state-estimation-and-slam/) · [VIO 接入 PX4](/knowledge/research/perception-localization/vio-px4-integration/) |
+| **嵌入式与 FPGA 硬件** | 工程基础 → 嵌入式与 FPGA 硬件 → 具身全栈实战 | [FPGA 软硬件协同与时序设计](/knowledge/research/robotics-intelligence/fpga-hw-sw-codesign/) · [嵌入式与机器人通信](/knowledge/research/perception-localization/embedded-and-robot-communication/) |
+| **具身 AI Agent** | 工程基础 → ROS 2 与 PX4 → AI Agent 开发 | [具身 AI Agent 与 ROS 2 安全集成](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/) |
 
 ### 通关原则
 
-每学完一个阶段，建议完成三件事：**独立写出最小可运行工程**、**补充异常输入测试或故障注入**、**用结构图与实测日志记录“已证明 / 未证明”的边界**，再进入下一阶段。
+每学完一个阶段，建议完成三件事：独立写出最小可运行工程、补充异常输入测试或故障注入、用结构图与实测日志记录“已证明 / 未证明”的边界，再进入下一阶段。

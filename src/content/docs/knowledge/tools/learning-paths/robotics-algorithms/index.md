@@ -4,30 +4,30 @@ description: "覆盖感知与视觉、状态估计与 SLAM、路径与轨迹规�
 editUrl: false
 ---
 
-选读进阶路线：[学习路线总览](/knowledge/tools/learning-paths/) → [PX4](/knowledge/tools/learning-paths/px4/) → 机器人算法
+选读进阶路线：[学习路线总览](/knowledge/tools/learning-paths/) → [ROS 2 与 PX4](/knowledge/tools/learning-paths/ros2-px4/) → 机器人算法
 
 ### 四层算法栈总览
 
-自主机器人系统通常按四层算法栈自底向上协同工作：
+自主机器人系统通常按下面四层算法栈自底向上衔接：
 
-```text
-感知与视觉 (Perception)
-  ├──► 状态估计与 SLAM (Estimation) ──► 高频状态反馈 (p, v, q, b)
-  │                                          │
-  └──► 路径与轨迹规划 (Planning) ◄───────────┘
-             │
-             ▼
-       平滑参考轨迹 (p, v, a, yaw) ──► 运动控制 (Control) ──► 执行器
+```mermaid
+flowchart LR
+    P["1. 感知与视觉 (Perception)"] -->|"特征 / 点云 / 检测"| E["2. 状态估计与 SLAM (Estimation)"]
+    P -->|"障碍物 / 语义地图"| G["3. 路径与轨迹规划 (Planning)"]
+    E -->|"高频位姿与速度"| G
+    E -->|"实时状态反馈"| C["4. 运动控制 (Control)"]
+    G -->|"平滑参考轨迹"| C
+    C -->|"力矩 / 转速 / PWM"| A["执行器 / 机器人本体"]
 ```
 
 ### 阶段安排
 
 | 阶段 | 核心主题 | 关键算法与工程要点 |
 | --- | --- | --- |
-| 1. 感知与视觉 | 几何视觉、检测跟踪与点云建图 | 针孔/畸变模型与相机标定、ORB/光流、对极几何与 PnP；YOLO + TensorRT（FP16/INT8）与 ByteTrack 两阶段数据关联；点云去畸变、体素滤波、`ikd-Tree`、ICP/GICP/NDT 配准；占据栅格（log-odds）、OctoMap 与 ESDF 地图表示 |
-| 2. 状态估计与 SLAM | 递推滤波、因子图与紧耦合融合 | 区分 EKF、UKF、$SO(3)$ 误差状态卡尔曼滤波（ESKF，如 PX4 EKF2 与 FAST-LIO2）、粒子滤波（PF/AMCL）与因子图优化（GTSAM/Ceres/g2o）；理解 VIO/LIO 松紧耦合选型、时空外参标定与 $R P R^T$ 协方差传播 |
-| 3. 路径与轨迹规划 | 前端搜索、采样规划与后端轨迹优化 | 构形空间（C-Space）障碍物膨胀与离散图搜索（Dijkstra、A\*、JPS、Hybrid A\*）；高维采样规划（PRM、RRT、RRT-Connect、RRT\*、Informed RRT\*）；五次多项式、Minimum-Snap 闭式求解、B 样条/EGO-Planner 与局部避障（DWA、TEB、MPPI） |
-| 4. 运动控制 | 经典抗扰、最优控制与多体动力学 | 底层高频闭环（PID + 前馈）；四旋翼微分平坦性与 $SE(3)$ 几何控制；线性二次型最优控制（LQR）；显式约束滚动优化（MPC/CMPCC）；抗扰与滑模（LADRC、SMC）；浮动基多体全身控制（WBC） |
+| 1. 感知与视觉 | 几何视觉、检测跟踪与点云建图 | 针孔/畸变模型与相机标定、ORB/光流、对极几何与 PnP；YOLO + TensorRT/ONNX Runtime（FP16/INT8）与 ByteTrack 两阶段关联；点云去畸变、`ikd-Tree`、ICP/GICP/NDT 配准；占据栅格（log-odds）、ESDF 与 3DGS（3D Gaussian Splatting）建图演进 |
+| 2. 状态估计与 SLAM | 递推滤波、因子图与紧耦合融合 | 区分 EKF、UKF、$SO(3)$ 误差状态卡尔曼滤波（ESKF，如 PX4 EKF2 与 FAST-LIO2/FAST-LIVO2）、粒子滤波（PF/AMCL）与因子图优化（GTSAM/Ceres/g2o）；理解 VIO/LIO 松紧耦合选型、时空外参标定与 PX4 v1.18 多 GNSS 独立配置及 4 路外部定位源切换 |
+| 3. 路径与轨迹规划 | 前端搜索、采样规划与后端轨迹优化 | 构形空间（C-Space）障碍物膨胀与离散图搜索（Dijkstra、A\*、JPS、Hybrid A\*）；高维采样规划（PRM、RRT、RRT-Connect、RRT\*、Informed RRT\*）；五次多项式、Minimum-Snap、B 样条 / GCOPTER / EGO-Planner 与局部避障（DWA、TEB、MPPI） |
+| 4. 运动控制 | 经典抗扰、最优控制与混合安全控制 | 底层高频闭环（PID + 前馈）；四旋翼微分平坦性与 $SE(3)$ 几何控制；LQR；显式约束滚动优化（MPC/CMPCC）；抗扰与滑模（LADRC、SMC）；浮动基多体全身控制（WBC）与 Sim-to-Real RL + 底层安全滤波器混合控制 |
 
 ### 选型速查
 
@@ -56,7 +56,7 @@ editUrl: false
 
 1. 先打牢数学与几何基础：刚体变换（$SO(3)$ / $SE(3)$）、四元数、线性代数、非线性最小二乘（高斯-牛顿 / LM）。
 2. 从控制入手理解闭环：二阶系统 PD + 前馈、串级控制与四旋翼微分平坦性。
-3. 再打通前端感知与建图：针孔投影、ICP 点云配准、占据栅格（log-odds）与 ESDF/OctoMap 区别。
+3. 再看前端感知与建图：针孔投影、ICP 点云配准、占据栅格（log-odds）与 ESDF/OctoMap 区别。
 4. 学习前端搜索（A\* / RRT\*）与后端时间参数化轨迹（五次多项式、Minimum-Snap、B 样条）。
 5. 最后结合仿真与实机完成全链路集成：关注时钟域对齐、传感器标定、状态估计延迟与在线重规划。
 
@@ -72,7 +72,6 @@ editUrl: false
 - [状态估计与 SLAM 融合架构](/knowledge/research/perception-localization/state-estimation-and-slam/)
 - [路径规划与轨迹优化指南](/knowledge/research/flight-control/path-planning-and-trajectory-optimization/)
 - [四旋翼动力学与轨迹跟踪控制](/knowledge/research/flight-control/quadrotor-dynamics-and-control/)
-- [PX4 无人机学习路线](/knowledge/tools/learning-paths/px4/)
-- [ROS 2 机器人开发学习路线](/knowledge/tools/learning-paths/ros2/)
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)
 - [视觉里程计接入 PX4 指南](/knowledge/research/perception-localization/vio-px4-integration/)
 - [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/)

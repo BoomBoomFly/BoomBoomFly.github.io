@@ -59,6 +59,6 @@ editUrl: false
 
 ### 相关资料
 
-- [51 单片机与 STM32F103C8T6 嵌入式零基础学习路线](/knowledge/tools/learning-paths/embedded/)
+- [嵌入式与 FPGA 硬件学习路线](/knowledge/tools/learning-paths/embedded-and-fpga/)
 - [具身机器人全栈实战路线](/knowledge/tools/learning-paths/embodied-robotics/)
 - [FPGA 软硬件协同与时序设计指南](/knowledge/research/robotics-intelligence/fpga-hw-sw-codesign/)

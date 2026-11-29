@@ -4,10 +4,6 @@ description: "Intel RealSense D435 配置与数据获取记录。"
 editUrl: false
 ---
 
-:::caution[历史资料]
-本页来自旧站，仅用于既有设备或环境复现。内容未按当前软硬件版本全面复核，操作前请先核对官方文档与实验环境。
-:::
-
 > Author: CGC
 
 ### 相机基础使用
@@ -120,4 +116,4 @@ if __name__ == "__main__":
 
 ### 相关学习路线
 
-- [ROS 2 机器人开发学习路线](/knowledge/tools/learning-paths/ros2/)：继续学习相机数据、话题通信和感知节点的工程化集成。
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)：继续学习相机数据、话题通信和感知节点的工程化集成。

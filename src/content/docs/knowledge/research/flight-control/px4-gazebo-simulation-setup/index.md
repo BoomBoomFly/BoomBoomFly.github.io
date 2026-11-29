@@ -25,14 +25,13 @@ ROS 2 基础概念、工作空间、环境加载和 CLI 用法见下方学习路
 
 ### 1.1 相关学习路线
 
-- [ROS 2 机器人开发学习路线](/knowledge/tools/learning-paths/ros2/)：先掌握工作空间、节点、通信、QoS、TF2、launch 和 rosbag2。
-- [PX4 无人机学习路线](/knowledge/tools/learning-paths/px4/)：了解仿真、PX4 架构、ROS 2 集成、Offboard 和真机安全的完整顺序。
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)：掌握工作空间、节点、通信、QoS、TF2、launch 与 PX4 仿真、Offboard 及真机安全完整顺序（本文具体安装步骤基于历史 v1.16.2 实测环境）。
 - [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/)：仿真跑通后进一步设计控制层级、单 Writer 约束与离线单元测试。
 - [视觉里程计接入 PX4 指南](/knowledge/research/perception-localization/vio-px4-integration/)：在仿真或实机中将 VIO 通过 uXRCE-DDS 接入 PX4 EKF2。
 
 ------------------------------------------------------------------------
 
-## 2. 环境选择
+# 2. 环境选择
 
 ### 2.1 Ubuntu 20.04 遗留环境
 
@@ -89,7 +88,7 @@ make px4_sitl gz_x500
 
 ------------------------------------------------------------------------
 
-## 3. PX4 安装
+# 3. PX4 安装
 
 ### 3.1 创建工作目录
 
@@ -127,7 +126,7 @@ git submodule update --init --recursive
 
 ------------------------------------------------------------------------
 
-## 4. 安装依赖
+# 4. 安装依赖
 
 进入 PX4：
 
@@ -161,7 +160,7 @@ wsl --shutdown
 
 ------------------------------------------------------------------------
 
-## 5. Gazebo Classic 11（Ubuntu 20.04）
+# 5. Gazebo Classic 11（Ubuntu 20.04）
 
 检查：
 
@@ -198,7 +197,7 @@ make px4_sitl gazebo-classic
 
 ------------------------------------------------------------------------
 
-## 6. Gazebo Harmonic（Ubuntu 22.04）
+# 6. Gazebo Harmonic（Ubuntu 22.04）
 
 Ubuntu 22.04 不推荐安装 Gazebo Classic。
 
@@ -232,7 +231,7 @@ make px4_sitl list_vmd_make_targets | grep gz_
 
 ------------------------------------------------------------------------
 
-## 7. 首次编译测试
+# 7. 首次编译测试
 
 通用：
 
@@ -248,7 +247,7 @@ pxh>
 
 ------------------------------------------------------------------------
 
-## 8. ROS 2 + Micro XRCE-DDS
+# 8. ROS 2 + Micro XRCE-DDS
 
 本节只说明 Ubuntu 22.04、ROS 2 Humble、Gazebo Harmonic 和 PX4 v1.16.2 的主线环境。`/fmu/in/*` 与 `/fmu/out/*` 通过 Micro XRCE-DDS 传输；`ros_gz_bridge` 只负责 ROS 2 与 Gazebo Transport 之间需要显式桥接的话题，例如 `/clock`。两条链路不要混为一谈。
 
@@ -384,7 +383,7 @@ ros2 run ros_gz_bridge parameter_bridge \
 
 ------------------------------------------------------------------------
 
-## 9. WSL2 特殊配置
+# 9. WSL2 特殊配置
 
 ### 禁止 Windows PATH 注入
 
@@ -423,7 +422,7 @@ echo "$PATH" | tr ':' '\n'
 
 ------------------------------------------------------------------------
 
-## 10. Protobuf 冲突排查
+# 10. Protobuf 冲突排查
 
 ### 错误现象
 
@@ -515,7 +514,7 @@ make px4_sitl gz_x500
 
 ------------------------------------------------------------------------
 
-## 11. 常见问题
+# 11. 常见问题
 
 ### Gazebo command not found
 
@@ -562,7 +561,7 @@ pkill -f gzclient
 
 ------------------------------------------------------------------------
 
-## 12. QGroundControl
+# 12. QGroundControl
 
 启动 SITL 后：
 
@@ -581,7 +580,7 @@ UDP 8888
 
 ------------------------------------------------------------------------
 
-## 13. 推荐启动流程
+# 13. 推荐启动流程
 
 ### Ubuntu 20.04 遗留环境
 
@@ -633,7 +632,7 @@ ros2 topic hz /fmu/out/vehicle_status
 
 ------------------------------------------------------------------------
 
-## 14. 最终结论
+# 14. 最终结论
 
 主线环境：
 
@@ -658,3 +657,4 @@ Ubuntu 20.04 + Gazebo Classic 11 只用于维护遗留工程，启动命令为 `
 -   [Gazebo：ROS 2 与 Gazebo 版本配对](https://gazebosim.org/docs/harmonic/ros_installation/)
 -   [PX4/px4_msgs 版本兼容说明](https://github.com/PX4/px4_msgs)
 -   [eProsima Micro XRCE-DDS Agent](https://github.com/eProsima/Micro-XRCE-DDS-Agent/tree/v2.4.3)
+

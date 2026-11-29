@@ -4,10 +4,6 @@ description: "LinkTrack UWB 初始化、通信协议与飞控接入记录。"
 editUrl: false
 ---
 
-:::caution[历史资料]
-本页来自旧站，仅用于既有设备或环境复现。内容未按当前软硬件版本全面复核，操作前请先核对官方文档与实验环境。
-:::
-
 > Author: CGC
 
 
@@ -243,5 +239,4 @@ else
 
 ### 相关学习路线
 
-- [ROS 2 机器人开发学习路线](/knowledge/tools/learning-paths/ros2/)：学习定位数据的话题、坐标系、时间语义和系统集成。
-- [PX4 无人机学习路线](/knowledge/tools/learning-paths/px4/)：理解外部定位数据与飞控状态估计、失效保护之间的关系。
+- [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)：学习定位数据的话题、坐标系、时间语义与飞控状态估计/失效保护集成。
