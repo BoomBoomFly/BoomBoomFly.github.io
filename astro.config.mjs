@@ -17,7 +17,7 @@ function remarkMermaid() {
         const encoded = encodeURIComponent(child.value || '');
         node.children[i] = {
           type: 'html',
-          value: `<div class="mermaid-block"><pre class="mermaid" data-mermaid-source="${encoded}">${escapeHtml(child.value || '')}</pre></div>`,
+          value: `<div class="mermaid-block not-content"><div class="mermaid" data-mermaid-source="${encoded}">${escapeHtml(child.value || '')}</div></div>`,
         };
       } else {
         visit(child);

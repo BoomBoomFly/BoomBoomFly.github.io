@@ -90,8 +90,8 @@ body {
   font-size: clamp(1.35rem, 2.2vw, 1.75rem);
 }
 
-.sl-markdown-content p,
-.sl-markdown-content li {
+.sl-markdown-content p:not(:where(.not-content *)),
+.sl-markdown-content li:not(:where(.not-content *)) {
   line-height: 1.82;
 }
 
@@ -128,25 +128,32 @@ body {
 
 .mermaid-block {
   margin: 1.25rem 0;
-  padding: 1rem;
+  padding: 1.25rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   overflow-x: auto;
 }
 
-.mermaid-block pre.mermaid {
-  margin: 0;
-  padding: 0;
-  border: none;
-  background: transparent;
+.mermaid-block .mermaid {
   display: flex;
   justify-content: center;
+  font-family: var(--font-sans);
+  line-height: normal;
 }
 
-.mermaid-block pre.mermaid svg {
+.mermaid-block .mermaid svg {
   max-width: 100%;
   height: auto;
+  font-family: var(--font-sans);
+}
+
+.mermaid-block .mermaid svg foreignObject div,
+.mermaid-block .mermaid svg foreignObject p,
+.mermaid-block .mermaid svg foreignObject span {
+  margin: 0;
+  line-height: 1.4;
+  font-family: var(--font-sans);
 }
 
 .pagination-links a,

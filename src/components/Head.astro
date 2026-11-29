@@ -8,18 +8,61 @@ import Default from '@astrojs/starlight/components/Head.astro';
   let renderSeq = 0;
 
   async function renderMermaidDiagrams() {
-    const blocks = Array.from(document.querySelectorAll('pre.mermaid[data-mermaid-source]'));
+    const blocks = Array.from(document.querySelectorAll('.mermaid[data-mermaid-source]'));
     if (blocks.length === 0) return;
 
     const seq = ++renderSeq;
     const { default: mermaid } = await import('mermaid');
+    if (document.fonts?.ready) {
+      await document.fonts.ready;
+    }
     if (seq !== renderSeq) return;
 
     const isDark = document.documentElement.dataset.theme === 'dark';
+    const fontFamily = getComputedStyle(document.body).fontFamily;
+
     mermaid.initialize({
       startOnLoad: false,
-      theme: isDark ? 'dark' : 'default',
+      theme: 'base',
       securityLevel: 'strict',
+      fontFamily,
+      flowchart: {
+        htmlLabels: true,
+        wrappingWidth: 220,
+        padding: 14,
+        nodeSpacing: 40,
+        rankSpacing: 50,
+        useMaxWidth: true,
+      },
+      themeVariables: isDark
+        ? {
+            darkMode: true,
+            background: '#1c1e22',
+            fontFamily,
+            fontSize: '14px',
+            primaryColor: '#1d3340',
+            primaryTextColor: '#f4f2ee',
+            primaryBorderColor: '#68bcd8',
+            lineColor: '#a8a49e',
+            secondaryColor: '#24272c',
+            tertiaryColor: '#1c1e22',
+            clusterBkg: '#181a1e',
+            clusterBorder: 'rgba(244, 242, 238, 0.22)',
+          }
+        : {
+            darkMode: false,
+            background: '#ffffff',
+            fontFamily,
+            fontSize: '14px',
+            primaryColor: '#e5f1f6',
+            primaryTextColor: '#1c1917',
+            primaryBorderColor: '#1d5d7a',
+            lineColor: '#57534e',
+            secondaryColor: '#f2efe9',
+            tertiaryColor: '#faf8f5',
+            clusterBkg: '#faf8f5',
+            clusterBorder: 'rgba(28, 25, 23, 0.2)',
+          },
     });
 
     for (let i = 0; i < blocks.length; i++) {
@@ -39,7 +82,11 @@ import Default from '@astrojs/starlight/components/Head.astro';
   }
 
   let themeObserverInitialized = false;
+  let lastTriggerTime = 0;
   function initMermaidLifecycle() {
+    const now = performance.now();
+    if (now - lastTriggerTime < 50) return;
+    lastTriggerTime = now;
     renderMermaidDiagrams();
     if (!themeObserverInitialized) {
       themeObserverInitialized = true;
@@ -52,6 +99,10 @@ import Default from '@astrojs/starlight/components/Head.astro';
     }
   }
 
-  document.addEventListener('DOMContentLoaded', initMermaidLifecycle);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMermaidLifecycle, { once: true });
+  } else {
+    initMermaidLifecycle();
+  }
   document.addEventListener('astro:page-load', initMermaidLifecycle);
 </script>
