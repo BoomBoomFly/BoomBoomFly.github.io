@@ -93,10 +93,11 @@ export default defineConfig({
         { label: '返回实验室主页', link: '/' },
         { label: '知识库首页', slug: 'knowledge' },
         {
-          label: '飞行控制与 ROS',
+          label: '飞行控制与 ROS 2',
           items: [
             { label: 'PX4 + Gazebo 仿真', slug: 'knowledge/research/flight-control/px4-gazebo-simulation-setup' },
             { label: '无人机平台与自主导航', slug: 'knowledge/research/flight-control/uav-platform-and-autonomy-architecture' },
+            { label: 'ROS 2 性能与硬件驱动', slug: 'knowledge/research/flight-control/ros2-performance-and-hardware-drivers' },
             { label: 'Offboard 与 External Mode', slug: 'knowledge/research/flight-control/px4-ros2-offboard-architecture' },
             { label: '四旋翼动力学与控制', slug: 'knowledge/research/flight-control/quadrotor-dynamics-and-control' },
             { label: '路径规划与轨迹优化', slug: 'knowledge/research/flight-control/path-planning-and-trajectory-optimization' },
@@ -110,7 +111,7 @@ export default defineConfig({
             { label: '视觉感知与点云建图', slug: 'knowledge/research/perception-localization/vision-pointcloud-and-mapping' },
             { label: '状态估计与 SLAM 融合', slug: 'knowledge/research/perception-localization/state-estimation-and-slam' },
             { label: '嵌入式与机器人通信', slug: 'knowledge/research/perception-localization/embedded-and-robot-communication' },
-            { label: 'T265（已停产）', slug: 'knowledge/research/perception-localization/t265' },
+            { label: 'T265', slug: 'knowledge/research/perception-localization/t265', badge: { text: '已停产', variant: 'caution' } },
             { label: 'D435', slug: 'knowledge/research/perception-localization/d435', badge: { text: '历史', variant: 'caution' } },
             { label: 'UWB', slug: 'knowledge/research/perception-localization/uwb', badge: { text: '历史', variant: 'caution' } },
           ],
@@ -118,6 +119,8 @@ export default defineConfig({
         {
           label: '机器人与智能系统',
           items: [
+            { label: '机器人运动学与动力学', slug: 'knowledge/research/robotics-intelligence/robot-kinematics-and-dynamics' },
+            { label: '具身智能策略与 Sim2Real', slug: 'knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla' },
             { label: 'FPGA 软硬件协同与时序', slug: 'knowledge/research/robotics-intelligence/fpga-hw-sw-codesign' },
             { label: '具身 AI Agent 与 ROS 2', slug: 'knowledge/research/robotics-intelligence/embodied-agent-ros2-integration' },
           ],

@@ -1,22 +1,24 @@
 ---
 title: "机器人算法学习路线"
-description: "覆盖感知与视觉、状态估计与 SLAM、路径与轨迹规划以及运动控制的机器人四层算法学习路线。"
+description: "覆盖运动学与多体动力学底座、感知与视觉、状态估计与 SLAM（含 FAST-LIVO2）、路径与轨迹规划以及运动控制的机器人算法学习路线。"
 editUrl: false
 ---
 
 选读进阶路线：[学习路线总览](/knowledge/tools/learning-paths/) → [ROS 2 与 PX4](/knowledge/tools/learning-paths/ros2-px4/) → 机器人算法
 
-### 四层算法栈总览
+### 运动学底座与四层算法栈总览
 
-自主机器人系统通常按下面四层算法栈自底向上衔接：
+自主机器人系统以**运动学与刚体动力学建模**为几何物理底座，自底向上衔接四层核心算法栈：
 
 ```mermaid
 flowchart LR
-    P["1. 感知与视觉 (Perception)"] -->|"特征 / 点云 / 检测"| E["2. 状态估计与 SLAM (Estimation)"]
+    K["0. 运动学与多体动力学 (SO3/SE3 · DH/IK · Pinocchio)"] -->|"外参 / IK / 雅可比 J"| E["2. 状态估计与 SLAM (Estimation)"]
+    P["1. 感知与视觉 (Perception)"] -->|"特征 / 点云 / 检测"| E
     P -->|"障碍物 / 语义地图"| G["3. 路径与轨迹规划 (Planning)"]
     E -->|"高频位姿与速度"| G
     E -->|"实时状态反馈"| C["4. 运动控制 (Control)"]
     G -->|"平滑参考轨迹"| C
+    K -->|"动力学逆解 / 麦轮与足式映射"| C
     C -->|"力矩 / 转速 / PWM"| A["执行器 / 机器人本体"]
 ```
 
@@ -24,8 +26,9 @@ flowchart LR
 
 | 阶段 | 核心主题 | 关键算法与工程要点 |
 | --- | --- | --- |
+| 0. 运动学与动力学 | 空间变换、正逆运动学与多体动力学 | $SO(3)/SE(3)$ 与四元数/旋量伴随变换；SDH/MDH 与指数积（PoE）正运动学；Pieper 解析 IK、DLS 与 Pink/TRAC-IK；几何雅可比、$\tau=J^T\mathcal{F}$ 静力对偶与奇异零空间；RNEA/CRBA/ABA 与 Pinocchio 浮动基建模；差速、麦轮、阿克曼与多足逆解 |
 | 1. 感知与视觉 | 几何视觉、检测跟踪与点云建图 | 针孔/畸变模型与相机标定、ORB/光流、对极几何与 PnP；YOLO + TensorRT/ONNX Runtime（FP16/INT8）与 ByteTrack 两阶段关联；点云去畸变、`ikd-Tree`、ICP/GICP/NDT 配准；占据栅格（log-odds）、ESDF 与 3DGS（3D Gaussian Splatting）建图演进 |
-| 2. 状态估计与 SLAM | 递推滤波、因子图与紧耦合融合 | 区分 EKF、UKF、$SO(3)$ 误差状态卡尔曼滤波（ESKF，如 PX4 EKF2 与 FAST-LIO2/FAST-LIVO2）、粒子滤波（PF/AMCL）与因子图优化（GTSAM/Ceres/g2o）；理解 VIO/LIO 松紧耦合选型、时空外参标定与 PX4 v1.18 多 GNSS 独立配置及 4 路外部定位源切换 |
+| 2. 状态估计与 SLAM | 递推滤波、因子图与紧耦合融合 | 区分 EKF、UKF、$SO(3)$ 误差状态卡尔曼滤波（ESKF，如 PX4 EKF2 与 FAST-LIO2）、粒子滤波（PF/AMCL）与因子图优化（GTSAM/Ceres/g2o）；掌握 **FAST-LIVO2** 顺序更新 IESKF + 统一体素地图（激光点到面 + 视觉稀疏直接法 + 在线逆曝光）；理解 PX4 v1.18 多 GNSS 与 4 路外部定位源切换 |
 | 3. 路径与轨迹规划 | 前端搜索、采样规划与后端轨迹优化 | 构形空间（C-Space）障碍物膨胀与离散图搜索（Dijkstra、A\*、JPS、Hybrid A\*）；高维采样规划（PRM、RRT、RRT-Connect、RRT\*、Informed RRT\*）；五次多项式、Minimum-Snap、B 样条 / GCOPTER / EGO-Planner 与局部避障（DWA、TEB、MPPI） |
 | 4. 运动控制 | 经典抗扰、最优控制与混合安全控制 | 底层高频闭环（PID + 前馈）；四旋翼微分平坦性与 $SE(3)$ 几何控制；LQR；显式约束滚动优化（MPC/CMPCC）；抗扰与滑模（LADRC、SMC）；浮动基多体全身控制（WBC）与 Sim-to-Real RL + 底层安全滤波器混合控制 |
 
@@ -68,6 +71,8 @@ flowchart LR
 
 ### 相关资料
 
+- [机器人运动学与多体动力学建模指南](/knowledge/research/robotics-intelligence/robot-kinematics-and-dynamics/)
+- [具身智能策略与 Sim-to-Real 部署指南](/knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla/)
 - [视觉感知与点云建图指南](/knowledge/research/perception-localization/vision-pointcloud-and-mapping/)
 - [状态估计与 SLAM 融合架构](/knowledge/research/perception-localization/state-estimation-and-slam/)
 - [路径规划与轨迹优化指南](/knowledge/research/flight-control/path-planning-and-trajectory-optimization/)

@@ -1,10 +1,10 @@
 ---
 title: "PX4 + ROS 2 Offboard 与 External Mode 架构指南"
-description: "总结 PX4 v1.16 与 ROS 2 控制架构选型：Setpoint 五层决策树、px4-ros2-interface-lib 五平面模型、防新鲜度洗白、单 Writer 约束与离线单元测试方法。"
+description: "总结 PX4（v1.16–v1.18）与 ROS 2 控制架构选型：Setpoint 五层决策树、px4-ros2-interface-lib 五平面模型、防新鲜度洗白、单 Writer 约束与离线单元测试方法。"
 editUrl: false
 ---
 
-基于 PX4 v1.16（`release/1.16`）与 ROS 2 Humble 的控制开发主要有两条成熟路径：**Direct Offboard**（直接发布 `OffboardControlMode` / `TrajectorySetpoint` / `VehicleCommand`）与 **External Mode**（基于 `px4-ros2-interface-lib` 的 `ModeBase` / `ModeExecutorBase`）。无论采用哪种路线，核心都在于清晰的责任边界、单写入者约束与可验证的安全降级。
+基于 PX4（v1.16–v1.18，通过 uXRCE-DDS 或 Zenoh 通信）与 ROS 2（Jazzy / Lyrical / Humble）的控制开发主要有两条成熟路径：**Direct Offboard**（直接发布 `OffboardControlMode` / `TrajectorySetpoint` / `VehicleCommand`）与 **External Mode**（基于 `px4-ros2-interface-lib` 的 `ModeBase` / `ModeExecutorBase`）。`px4_msgs` 与 `px4-ros2-interface-lib` 分支须与目标 PX4 固件版本严格对齐（v1.18 已进一步扩展固定翼与无人车 Setpoint 类型）。无论采用哪种路线，核心都在于清晰的责任边界、单写入者约束与可验证的安全降级。
 
 ### 1. Setpoint 五层控制责任与选型决策
 
@@ -77,6 +77,7 @@ editUrl: false
 ### 相关资料
 
 - [无人机平台设计与自主导航架构](/knowledge/research/flight-control/uav-platform-and-autonomy-architecture/)
+- [ROS 2 性能优化与硬件驱动架构指南](/knowledge/research/flight-control/ros2-performance-and-hardware-drivers/)
 - [四旋翼动力学与轨迹跟踪控制](/knowledge/research/flight-control/quadrotor-dynamics-and-control/)
 - [路径规划与轨迹优化指南](/knowledge/research/flight-control/path-planning-and-trajectory-optimization/)
 - [具身 AI Agent 与 ROS 2 安全集成指南](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/)

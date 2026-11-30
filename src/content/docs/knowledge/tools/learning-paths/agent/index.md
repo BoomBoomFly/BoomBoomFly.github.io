@@ -8,14 +8,14 @@ editUrl: false
 
 ### 工程栈总览
 
-现代 AI Agent 工程按自底向上的五层能力组织：
+现代 AI Agent 工程以**通用四层软件栈**为核心（范式推理 $\to$ 工具/MCP/上下文 $\to$ 记忆与多智能体 $\to$ 评测安全），并向下衔接具身智能与 ROS 2 安全门控层：
 
 ```mermaid
 flowchart LR
     L1["1. 核心范式与推理基础"] --> L2["2. 工具协议 (MCP/Skills) 与上下文工程"]
     L2 --> L3["3. 记忆状态与多智能体编排"]
     L3 --> L4["4. 评测观测与安全护栏"]
-    L4 --> L5["5. 具身与机器人 Agent (VLA / ROS 2)"]
+    L4 -.->|"跨层衔接"| L5["5. 具身策略与 ROS 2 安全边界 (VLA / Skill 门控)"]
 ```
 
 > 核心原则：先用无框架原生代码理解底层循环与上下文边界，再引入协议、状态图、评测与机器人安全门控。能用确定性 Workflow 解决的任务，不盲目引入自主循环 Agent。
@@ -54,6 +54,7 @@ flowchart LR
 ### 相关资料
 
 - [具身 AI Agent 与 ROS 2 安全集成指南](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/)
+- [具身智能策略与 Sim-to-Real 部署指南](/knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla/)
 - [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)
 - [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/)
 - [机器人算法学习路线](/knowledge/tools/learning-paths/robotics-algorithms/)

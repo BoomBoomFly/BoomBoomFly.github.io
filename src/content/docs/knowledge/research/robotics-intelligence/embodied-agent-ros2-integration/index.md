@@ -26,7 +26,7 @@ editUrl: false
 | **VLN** | 视觉语言导航 | 擅长开放地标语言引导 | 动态避障仍高度依赖底层局部规划 |
 | **端到端 VLA** | OpenVLA、$\pi_0$ | 视觉+语言直接输出动作分块 | 需大规模真机示教数据，移动平台安全性不如分层规划 |
 
-> 对于室内无人机与移动机器人，优先采用 **“LLM/VLM（System 2）+ 检测跟踪/SLAM/规划控制（System 1）”** 的有限技能编排架构。
+> 对于室内无人机与移动机器人，优先采用 **“LLM/VLM（System 2）+ 检测跟踪/SLAM/规划控制（System 1）”** 的有限技能编排架构；端到端 VLA（如 OpenVLA / $\pi_0$）的训练与异步边缘部署细节参见 [具身智能策略与 Sim-to-Real 部署指南](/knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla/)。
 
 ### 3. ROS 2 / PX4 / FPGA 五层安全接入边界
 
@@ -75,6 +75,8 @@ editUrl: false
 
 ### 相关资料
 
+- [具身智能策略与 Sim-to-Real 部署指南](/knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla/)
+- [ROS 2 性能优化与硬件驱动架构指南](/knowledge/research/flight-control/ros2-performance-and-hardware-drivers/)
 - [AI Agent 开发学习路线](/knowledge/tools/learning-paths/agent/)
 - [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/)
 - [视觉感知与点云建图指南](/knowledge/research/perception-localization/vision-pointcloud-and-mapping/)

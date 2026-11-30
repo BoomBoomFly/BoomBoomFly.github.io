@@ -6,7 +6,7 @@ editUrl: false
 
 纵向实战路线：[学习路线总览](/knowledge/tools/learning-paths/) → 具身机器人全栈实战
 
-本路线把软件、硬件与无人机开发环节串成一条从基础到整机集成的纵向主线（阶段 0～13），基于 ROS 2 Jazzy 与 PX4 v1.18.0，重点覆盖多节点通信、软硬件接口冻结、故障注入与实机验证。
+本路线把软件、硬件与无人机开发环节串成一条从基础到整机集成的纵向系统工程实战主线（阶段 0～13），基于 ROS 2 Jazzy 与 PX4 v1.18.0，重点覆盖多节点通信、软硬件接口冻结、故障注入与实机验证，并向下衔接 [运动学与动力学建模](/knowledge/research/robotics-intelligence/robot-kinematics-and-dynamics/) 及 [具身智能策略与 Sim-to-Real 部署](/knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla/)。
 
 ### 十四阶段路线总表（阶段 00～13）
 
@@ -59,6 +59,9 @@ flowchart LR
 
 ### 相关资料
 
+- [ROS 2 性能优化与硬件驱动架构指南](/knowledge/research/flight-control/ros2-performance-and-hardware-drivers/)
+- [机器人运动学与多体动力学建模指南](/knowledge/research/robotics-intelligence/robot-kinematics-and-dynamics/)
+- [具身智能策略与 Sim-to-Real 部署指南](/knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla/)
 - [无人机平台设计与自主导航架构](/knowledge/research/flight-control/uav-platform-and-autonomy-architecture/)
 - [FPGA 软硬件协同与时序设计指南](/knowledge/research/robotics-intelligence/fpga-hw-sw-codesign/)
 - [具身 AI Agent 与 ROS 2 安全集成指南](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/)

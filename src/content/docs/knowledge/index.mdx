@@ -1,14 +1,15 @@
 ---
 title: 知识库
-description: JMU AIR LAB 的公开工程知识库，收录飞行控制、感知定位与学习路线资料。
+description: JMU AIR LAB 的公开工程知识库，收录飞行控制与 ROS 2、感知定位与通信、机器人与具身智能及学习路线资料。
 ---
 
-<h2 id="flight-control">飞行控制与 ROS</h2>
+<h2 id="flight-control">飞行控制与 ROS 2</h2>
 
-覆盖飞控仿真、无人机平台设计、ROS 2 / PX4 控制架构、四旋翼动力学控制以及路径与轨迹规划。
+覆盖飞控仿真、无人机平台设计、ROS 2 性能优化与硬件驱动、ROS 2 / PX4 控制架构、四旋翼动力学控制以及路径与轨迹规划。
 
 - [PX4 + Gazebo 仿真环境搭建](/knowledge/research/flight-control/px4-gazebo-simulation-setup/)
 - [无人机平台设计与自主导航架构](/knowledge/research/flight-control/uav-platform-and-autonomy-architecture/)
+- [ROS 2 性能优化与硬件驱动架构指南](/knowledge/research/flight-control/ros2-performance-and-hardware-drivers/)
 - [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/)
 - [四旋翼动力学与轨迹跟踪控制](/knowledge/research/flight-control/quadrotor-dynamics-and-control/)
 - [路径规划与轨迹优化指南](/knowledge/research/flight-control/path-planning-and-trajectory-optimization/)
@@ -21,6 +22,7 @@ description: JMU AIR LAB 的公开工程知识库，收录飞行控制、感知�
 | **ENU** | 东 | 北 | 上 | ROS 局部世界坐标 |
 | **NED** | 北 | 东 | 下 | PX4 / 飞控导航坐标 |
 | **FLU** | 前（机头） | 左 | 上 | ROS 机体坐标 |
+| **FRD** | 前（机头） | 右 | 下 | PX4 机体坐标 |
 
 <h2 id="perception-localization">感知、定位与通信</h2>
 
@@ -48,8 +50,10 @@ description: JMU AIR LAB 的公开工程知识库，收录飞行控制、感知�
 
 <h2 id="robotics">机器人与智能系统</h2>
 
-包含 FPGA 软硬件协同、具身 AI Agent 安全集成以及实验室公开代码仓库索引。
+包含机器人运动学与多体动力学、具身智能策略与 Sim-to-Real 部署、FPGA 软硬件协同、具身 AI Agent 安全集成以及实验室公开代码仓库索引。
 
+- [机器人运动学与多体动力学建模指南](/knowledge/research/robotics-intelligence/robot-kinematics-and-dynamics/)
+- [具身智能策略与 Sim-to-Real 部署指南](/knowledge/research/robotics-intelligence/embodied-ai-sim2real-and-vla/)
 - [FPGA 软硬件协同与时序设计指南](/knowledge/research/robotics-intelligence/fpga-hw-sw-codesign/)
 - [具身 AI Agent 与 ROS 2 安全集成指南](/knowledge/research/robotics-intelligence/embodied-agent-ros2-integration/)
 - [公开项目](/#projects) · [公开代码仓库](/knowledge/tools/public-projects/)

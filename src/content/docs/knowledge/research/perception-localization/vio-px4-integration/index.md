@@ -1,10 +1,10 @@
 ---
 title: "视觉里程计接入 PX4 指南"
-description: "面向 ROS 2 与 PX4 v1.16 无人机的 VIO 接入规范：单通路原则、ENU/FLU 到 NED/FRD 转换、时间轴对齐、先检查再限频流水线与五层验收。"
+description: "面向 ROS 2 与 PX4（v1.16–v1.18）无人机的 VIO 接入规范：单通路原则、ENU/FLU 到 NED/FRD 转换、时间轴对齐、先检查再限频流水线与五层验收。"
 editUrl: false
 ---
 
-将视觉惯性里程计（如 OpenVINS、Isaac ROS Visual SLAM）通过 `uXRCE-DDS` 接入 PX4 EKF2 时，桥接节点是**语义适配层**而不只是话题转发器。话题名正确、数值有限、发布频率高，都不能代替坐标系、时间轴、协方差与健康恢复的严格契约。
+将视觉惯性里程计（如 OpenVINS、Isaac ROS Visual SLAM）通过 `uXRCE-DDS` / `Zenoh` 接入 PX4 EKF2 时，桥接节点是**语义适配层**而不只是话题转发器。话题名正确、数值有限、发布频率高，都不能代替坐标系、时间轴、协方差与健康恢复的严格契约。
 
 ```text
 D435i 双目红外 + IMU ──► VIO (OpenVINS / Isaac ROS)
@@ -13,16 +13,16 @@ D435i 双目红外 + IMU ──► VIO (OpenVINS / Isaac ROS)
                      Bridge 语义适配 (先检查再限频)
                              │ px4_msgs/VehicleOdometry (NED/FRD + boot-time μs)
                              ▼
-                       uXRCE-DDS ──► PX4 EKF2
+                  uXRCE-DDS / Zenoh ──► PX4 EKF2
 ```
 
-> **单通路原则**：严禁同时通过 uXRCE-DDS 与 MAVROS 向同一台 PX4 注入视觉里程计，否则会导致重复融合或 EKF 来源不可判定。
+> **单通路原则**：严禁同时通过 uXRCE-DDS（或 Zenoh）与 MAVROS 向同一台 PX4 注入同一来源的视觉里程计，否则会导致重复融合或 EKF 来源不可判定；即便在支持多路外部定位源的 PX4 v1.18 EKF2 中，每路也须保持独立可追踪的唯一来源。
 
 ### 1. 坐标系与四元数语义
 
 #### 1.1 Pose 与 Twist 分属不同参考系
 
-依据 ROS 2 Humble `nav_msgs/Odometry` 规范：
+依据 ROS 2（Jazzy / Lyrical / Humble）`nav_msgs/Odometry` 规范：
 - **Pose（位置与姿态）** 由 `header.frame_id` 指定参考系；
 - **Twist（线速度与角速度）** 由 `child_frame_id` 指定参考系。
 

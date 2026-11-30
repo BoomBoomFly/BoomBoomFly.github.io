@@ -1,17 +1,19 @@
 ---
 title: "PX4 Gazebo 仿真安装指南（Ubuntu 20.04 / Ubuntu 22.04 WSL2）"
-description: "配置 PX4 v1.16.2、ROS 2、Gazebo 与 Micro XRCE-DDS 的仿真环境指南。"
+description: "PX4 + ROS 2 + Gazebo + Micro XRCE-DDS 仿真环境安装指南：说明 2026 主线基线（Ubuntu 24.04 / ROS 2 Jazzy / PX4 v1.18）并提供 PX4 v1.16.2 + Ubuntu 22.04 WSL2 完整实测步骤。"
 editUrl: false
 ---
 
 ### 1. 文档说明
 
-本文记录两套 PX4 v1.16.2 仿真环境：
+> **2026 新项目推荐基线**：Ubuntu 24.04 LTS + ROS 2 Jazzy + Gazebo Harmonic + PX4 v1.18.0（或 Ubuntu 26.04 LTS + ROS 2 Lyrical + Gazebo Jetty + Zenoh）。新装环境建议优先参照 PX4 官方 `Tools/setup/ubuntu.sh` 与 [ROS 2 与 PX4 无人机学习路线](/knowledge/tools/learning-paths/ros2-px4/)。
 
--   主线：Ubuntu 22.04 + ROS 2 Humble + Gazebo Harmonic；
--   遗留环境：Ubuntu 20.04 + ROS 2 Foxy + Gazebo Classic 11，仅用于复现已有工程。
+以下详细步骤为两套已完整实测记录的安装参考：
 
-两者均基于：
+-   存量项目与实测流程参考：Ubuntu 22.04 + ROS 2 Humble + Gazebo Harmonic + PX4 v1.16.2；
+-   历史遗留归档：Ubuntu 20.04 + ROS 2 Foxy + Gazebo Classic 11，仅用于复现已有旧工程。
+
+文中实测步骤基于：
 
 -   PX4 v1.16.2
 -   SITL 仿真
@@ -19,7 +21,7 @@ editUrl: false
 -   与 PX4 v1.16 匹配的 `px4_msgs` `release/1.16` 分支
 -   ROS 2 通信
 
-Gazebo Classic 与 Gazebo Harmonic 是两套不同仿真器，不应混用。ROS 2 Foxy 已停止维护，不再用于新环境。
+Gazebo Classic 与 Gazebo Harmonic 是两套不同仿真器，不应混用。ROS 2 Foxy 与 Gazebo Classic 均已停止维护，不再用于新环境。
 
 ROS 2 基础概念、工作空间、环境加载和 CLI 用法见下方学习路线。PX4、`px4_msgs`、Micro XRCE-DDS 和 Gazebo 的精确版本组合以本文列出的上游官方资料为准，不能用通用 ROS 2 教程代替兼容性核对。
 
@@ -41,7 +43,7 @@ ROS 2 基础概念、工作空间、环境加载和 CLI 用法见下方学习路
 -   Gazebo Classic
 -   传统 PX4 SITL
 
-该环境只用于维护已有项目。新成员和新设备直接使用第 2.2 节的 Ubuntu 22.04 主线。
+该环境只用于复现已有旧项目。新成员和新设备请优先采用 2026 主线基线（Ubuntu 24.04 + ROS 2 Jazzy + PX4 v1.18），或参考第 2.2 节的 Ubuntu 22.04 实测步骤进行适配。
 
 环境：
 
@@ -61,13 +63,13 @@ make px4_sitl gazebo-classic
 
 ------------------------------------------------------------------------
 
-### 2.2 Ubuntu 22.04 + WSL2 主线环境
+### 2.2 Ubuntu 22.04 + WSL2 实测环境（PX4 v1.16.2 存量参考）
 
-适合：
+适合复现存量项目或参考 WSL2 完整搭建链路：
 
 -   ROS 2 Humble
 -   Gazebo Harmonic
--   PX4 v1.16.2 新版仿真
+-   PX4 v1.16.2 仿真
 
 环境：
 
@@ -657,4 +659,3 @@ Ubuntu 20.04 + Gazebo Classic 11 只用于维护遗留工程，启动命令为 `
 -   [Gazebo：ROS 2 与 Gazebo 版本配对](https://gazebosim.org/docs/harmonic/ros_installation/)
 -   [PX4/px4_msgs 版本兼容说明](https://github.com/PX4/px4_msgs)
 -   [eProsima Micro XRCE-DDS Agent](https://github.com/eProsima/Micro-XRCE-DDS-Agent/tree/v2.4.3)
-

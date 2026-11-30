@@ -33,7 +33,7 @@ flowchart LR
 | 阶段 | 核心内容与工程要点 |
 | --- | --- |
 | **1. ROS 2 通信与构建** | `ros2 node/topic/service/action/param`、`rqt_graph`；`colcon` + `ament_cmake`、`rclcpp` 节点与独立自定义接口包（`.msg`/`.srv`/`.action`） |
-| **2. Launch、TF2 与排障** | Python Launch（注意后传入 YAML 覆盖前者，及 `30` vs `30.0` 类型严格匹配）；TF2 坐标变换、URDF、RViz2、QoS 匹配、`rosbag2`、Executor & Callback Group；边缘低内存编译（`CMAKE_BUILD_PARALLEL_LEVEL=1 MAKEFLAGS=-j1 colcon build --executor sequential`）与 Overlay 隔离 |
+| **2. 内核调优、驱动抽象与排障** | Python Launch（后传入覆盖前者，及 `30` vs `30.0` 类型匹配）；Executor 与 CallbackGroup 隔离、Composition + `unique_ptr` 零拷贝与 Loaned Messages；DDS（Fast DDS / Cyclone DDS / Zenoh）QoS 与 Linux UDP `rmem_max` 调优；`LifecycleNode`、TF2 非阻塞查表、`message_filters` 与 MCAP 录包；URDF/Xacro（REP-103/105）、`ros2_control` `SystemInterface` 与 `udev` 外设驱动规范；边缘低内存编译与 Overlay 隔离 |
 | **3. PX4 仿真与固件内核** | `make px4_sitl gz_x500` + QGroundControl 完成起飞/航点/返航；理解 NuttX WorkQueue 非阻塞约束、uORB 发布订阅、`rcS` 启动脚本、参数迁移脚本 `Tools/migrate_param_file.py` 与 ULog 日志分析 |
 | **4. 飞控外部通信与安全链路** | uXRCE-DDS 与 PX4 v1.17–v1.18 树内 Zenoh（`rmw_zenoh_cpp`）对比：共用 `dds_topics.yaml` 数据源、`Timesync` 时钟同步；v1.18 标准 MAVLink v2 签名（移除 `MAV_SIGN_CFG`，使用 SD 卡 `/mavlink/mavlink-signing-key.bin` 与全链路 `SETUP_SIGNING`）；DroneCAN SD 卡 `.uavcan.bin` OTA |
 | **5. Offboard 与 External Mode** | 基于 `px4-ros2-interface-lib` 区分 Direct Offboard 与 Owned Mode / `ModeExecutor`（含固定翼 `FwLateralLongitudinalSetpointType` 与无人车 `RoverSetpointTypes`）；Setpoint 优先停留在 `Goto` / `Trajectory` 层；严守单 Writer 与防“新鲜度洗白” |
@@ -58,6 +58,6 @@ flowchart LR
 
 ### 相关资料与参考文献
 
-- **站内专题指南**：[PX4 + Gazebo 仿真安装指南](/knowledge/research/flight-control/px4-gazebo-simulation-setup/) · [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/) · [视觉里程计接入 PX4 指南](/knowledge/research/perception-localization/vio-px4-integration/) · [无人机平台设计与自主导航架构](/knowledge/research/flight-control/uav-platform-and-autonomy-architecture/)
+- **站内专题指南**：[ROS 2 性能优化与硬件驱动架构指南](/knowledge/research/flight-control/ros2-performance-and-hardware-drivers/) · [PX4 + Gazebo 仿真安装指南](/knowledge/research/flight-control/px4-gazebo-simulation-setup/) · [PX4 + ROS 2 Offboard 与 External Mode 架构指南](/knowledge/research/flight-control/px4-ros2-offboard-architecture/) · [视觉里程计接入 PX4 指南](/knowledge/research/perception-localization/vio-px4-integration/) · [无人机平台设计与自主导航架构](/knowledge/research/flight-control/uav-platform-and-autonomy-architecture/)
 - **ROS 2 & Gazebo 官方**：[ROS 2 Jazzy 文档](https://docs.ros.org/en/jazzy/) · [ROS 2 Lyrical 文档](https://docs.ros.org/en/lyrical/) · [Gazebo 安装与 ROS 兼容矩阵](https://gazebosim.org/docs/harmonic/ros_installation/)
 - **PX4 v1.18 官方文档**：[PX4 User & Developer Guide](https://docs.px4.io/main/en/) · [PX4 ROS 2 & Zenoh 指南](https://docs.px4.io/main/en/ros2/user_guide) · [MAVLink 协议与签名](https://mavlink.io/en/) · [MAVSDK-Python 快速开始](https://mavsdk.mavlink.io/main/en/python/quickstart.html) · [QGroundControl 指南](https://docs.qgroundcontrol.com/)

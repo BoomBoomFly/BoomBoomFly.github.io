@@ -37,7 +37,7 @@ flowchart LR
 | 2. CubeMX 与 HAL/CMake | 用 `.ioc` 配置时钟树与外设，理解 `HAL_Init()`、`SystemClock_Config()`、DMA 通道及 `USER CODE` 隔离区 |
 | 3. 核心片上外设 | GPIO、EXTI 外部中断、定时器编码器/PWM、ADC 采样、UART + DMA/IDLE 接收 |
 | 4. 串行与无人机航电总线 | UART/SPI/I²C 关键时序、单字节中断状态机解包；CAN 2.0B/FD 与 DroneCAN（120 Ω 差分终端）、CRSF 双向 / SBUS 反相、DShot 与双向 DShot |
-| 5. RTOS 与飞控驱动衔接 | 理解线程、队列与非阻塞调度，过渡到 PX4 NuttX WorkQueue 与 `I2CSPIDriver` 驱动框架 |
+| 5. 关节执行器、RTOS 与实时控制 | 区分 QDD 准直驱、谐波关节与 SEA 特性；理解 PMSM FOC、MIT 5 参数混合阻抗控制（$\tau_{\text{ff}} + K_p\Delta q + K_d\Delta\dot{q}$）与 CAN-FD / EtherCAT（SOEM/IgH）实时总线；掌握线程、非阻塞调度与 Linux `PREEMPT_RT` / PX4 NuttX WorkQueue |
 
 #### 关键通信工程规范
 
@@ -60,12 +60,12 @@ flowchart LR
 
 #### 阶段安排
 
-| 阶段 | 核心内容 |
-| --- | --- |
-| 1. 数字电路与安全 RTL | 组合/时序逻辑、阻塞 `=` 与非阻塞 `<=`、三段式安全状态机（独热码、急停/超时优先恢复、带 `default` 防锁死）及自检 Testbench（Verilog / cocotb） |
-| 2. 综合实现与片上抓取 | 综合、布局布线（PNR）、ILA / SignalTap / GAO 在线逻辑分析；软核协同工程保留 ELF/BIN/位流哈希可追溯链 |
-| 3. 高速接口与数据通路 | UART/SPI/I²C 控制器、AXI4-Stream 与以太网 MAC/UDP 数据流缓冲与背压处理 |
-| 4. 时序收敛与 CDC | 读懂 PNR 后 STA 报告（WNS/WHS/WPWS）；单比特两级同步器或 Req-Ack 握手，多比特流用格雷码异步 FIFO；严禁滥用 `false_path` 掩盖真跨时钟域路径 |
+| 阶段                      | 核心内容                                                                                                                   |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 1. 数字电路与安全 RTL          | 组合/时序逻辑、阻塞 `=` 与非阻塞 `<=`、三段式安全状态机（独热码、急停/超时优先恢复、带 `default` 防锁死）及自检 Testbench（Verilog / cocotb）                        |
+| 2. 综合实现与片上抓取            | 综合、布局布线（PNR）、ILA / SignalTap / GAO 在线逻辑分析；软核协同工程保留 ELF/BIN/位流哈希可追溯链                                                    |
+| 3. 高速接口与数据通路            | UART/SPI/I²C 控制器、AXI4-Stream 与以太网 MAC/UDP 数据流缓冲与背压处理                                                                   |
+| 4. 时序收敛与 CDC            | 读懂 PNR 后 STA 报告（WNS/WHS/WPWS）；单比特两级同步器或 Req-Ack 握手，多比特流用格雷码异步 FIFO；严禁滥用 `false_path` 掩盖真跨时钟域路径                         |
 | 5. Vitis HLS 与 PS-PL 协同 | 用 Vitis HLS 跑通 `csim → syn → cosim`，优化 `pipeline II=1`、`array_partition`/`array_reshape`、`dataflow` 及 Zynq/PYNQ DMA 联调 |
 
 #### 实板开源参考
